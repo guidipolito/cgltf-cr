@@ -1,0 +1,9 @@
+name: cgltf
+version: 0.1.0
+
+authors:
+  - guidipolito <guilhermepereiradipolito@hotmail.com>
+
+crystal: '>= 1.20.2'
+
+license: MIT
