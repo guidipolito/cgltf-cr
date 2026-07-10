@@ -19,5 +19,11 @@ p result
 
 if result == LibCgltf::Result::Success
   data = data_ptr.value
-  p data
+  #p data
+  meshes = data.meshes
+  p meshes
+  att =  meshes[0].primitives[0].attributes[1]
+  p String.new att.name
+  data =  att.data
+  p data.value.count
 end

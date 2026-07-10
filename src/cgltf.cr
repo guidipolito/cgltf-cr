@@ -149,7 +149,7 @@ lib LibCgltf
     name : Pointer(LibC::Char)
     type : AttributeType
     index : Int
-    data : Pointer(Void)
+    data : Pointer(Accessor)
   end
   struct Image
     name : Pointer(LibC::Char)
@@ -356,23 +356,23 @@ lib LibCgltf
   end
   struct Primitive
     type : PrimitiveType
-    indices : Pointer(Void)
-    material : Pointer(Void)
-    attributes : Pointer(Void)
+    indices : Pointer(Accessor)
+    material : Pointer(Material)
+    attributes : Pointer(Attribute)
     attributes_count : Size
-    targets : Pointer(Void)
+    targets : Pointer(MorphTarget)
     targets_count : Size
     extras : Extras
     has_draco_mesh_compression : Bool
     draco_mesh_compression : DracoMeshCompression
-    mappings : Pointer(Void)
+    mappings : Pointer(MaterialMapping)
     mappings_count : Size
     extensions_count : Size
-    extensions : Pointer(Void)
+    extensions : Pointer(Extension)
   end
   struct Mesh
     name : Pointer(LibC::Char)
-    primitives : Pointer(Void)
+    primitives : Pointer(Primitive)
     primitives_count : Size
     weights : Pointer(Void)
     weights_count : Size
@@ -380,7 +380,7 @@ lib LibCgltf
     target_names_count : Size
     extras : Extras
     extensions_count : Size
-    extensions : Pointer(Void)
+    extensions : Pointer(Extension)
   end
   struct Node
     name : Pointer(LibC::Char)
@@ -524,40 +524,40 @@ lib LibCgltf
     file_data : Pointer(Void)
     file_size : Size
     asset : Asset
-    meshes : Pointer(Void)
+    meshes : Pointer(Mesh)
     meshes_count : Size
-    materials : Pointer(Void)
+    materials : Pointer(Material)
     materials_count : Size
-    accessors : Pointer(Void)
+    accessors : Pointer(Accessor)
     accessors_count : Size
-    buffer_views : Pointer(Void)
+    buffer_views : Pointer(BufferView)
     buffer_views_count : Size
-    buffers : Pointer(Void)
+    buffers : Pointer(Buffer)
     buffers_count : Size
-    images : Pointer(Void)
+    images : Pointer(Image)
     images_count : Size
-    textures : Pointer(Void)
+    textures : Pointer(Texture)
     textures_count : Size
-    samplers : Pointer(Void)
+    samplers : Pointer(Sampler)
     samplers_count : Size
-    skins : Pointer(Void)
+    skins : Pointer(Skin)
     skins_count : Size
-    cameras : Pointer(Void)
+    cameras : Pointer(Camera)
     cameras_count : Size
-    lights : Pointer(Void)
+    lights : Pointer(Light)
     lights_count : Size
-    nodes : Pointer(Void)
+    nodes : Pointer(Node)
     nodes_count : Size
-    scenes : Pointer(Void)
+    scenes : Pointer(Scene)
     scenes_count : Size
     scene : Pointer(Void)
-    animations : Pointer(Void)
+    animations : Pointer(Animation)
     animations_count : Size
-    variants : Pointer(Void)
+    variants : Pointer(MaterialVariant)
     variants_count : Size
     extras : Extras
     data_extensions_count : Size
-    data_extensions : Pointer(Void)
+    data_extensions : Pointer(Extension)
     extensions_used : Pointer(Pointer(LibC::Char))
     extensions_used_count : Size
     extensions_required : Pointer(Pointer(LibC::Char))
