@@ -1,29 +1,16 @@
+require "../libcgltf"
 require "../cgltf"
 
-file = "./test.glb"
-
-data_ptr = Pointer(LibCgltf::Data).null
-
-options = LibCgltf::Options.new
-options.type = LibCgltf::FileType::Glb
-options.memory = LibCgltf::MemoryOptions.new
-options.file = LibCgltf::FileOptions.new
-
-result = LibCgltf.parse_file(
-  pointerof(options),
-  file,
-  pointerof(data_ptr)
-)
-
-p result
-
-if result == LibCgltf::Result::Success
-  data = data_ptr.value
-  #p data
-  meshes = data.meshes
-  p meshes
-  att =  meshes[0].primitives[0].attributes[1]
-  p String.new att.name
-  data =  att.data
-  p data.value.count
-end
+file = "./src/example/test3.glb"
+puts "Loading file"
+obj = Cgltf.load_file(file)
+p obj.scenes.first.name
+#p obj.meshes.first.primitives.first.attributes.first.data.buffer_view.buffer.data
+#p obj.meshes.first.primitives.first.attributes.first.name
+#p obj.meshes.first.primitives.first.attributes.first.data.unpack_floats
+#p obj.meshes.first.primitives.first.indices.unpack
+#p obj.meshes.first.primitives.first.indices.buffer_view.buffer.data
+pri = obj.meshes.first.primitives.first
+p pri.positions.not_nil!.size
+p pri.normals.not_nil!.size
+p pri.texcoords(0)
