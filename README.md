@@ -1,6 +1,6 @@
-# cgltf
+# cgltf-cr
 
-Crystal bindings for importing Cgltf vertices data
+Crystal bindings CGltf
 
 ## Installation
 
